@@ -1,0 +1,9 @@
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Made-up key in Cloudflare's guide, shown there as what not to do"
+condition = "AND"
+paths = ['''^\.claude/skills/workers-best-practices/references/configuration\.md$''']
+regexTarget = "match"
+regexes = ['''sk-live-abc123\.\.\.''']
