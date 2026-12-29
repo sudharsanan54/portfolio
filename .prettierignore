@@ -1,0 +1,7 @@
+dist
+.astro
+.wrangler
+.claude
+preview
+package-lock.json
+test-results
