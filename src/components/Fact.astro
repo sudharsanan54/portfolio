@@ -1,0 +1,38 @@
+---
+interface Props {
+  href: string;
+  title: string;
+  org: string;
+  note?: string;
+  start: string;
+  end?: string;
+}
+const { href, title, org, note, start, end } = Astro.props;
+
+const when = (date: string) => {
+  const [year = '', month] = date.split('-');
+  if (!month) return year;
+  return new Date(Date.UTC(+year, +month - 1)).toLocaleString('en', {
+    month: 'short',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+};
+---
+
+<li>
+  <a class="fact" {href}>
+    <span class="when">{end ? `${when(start)} to ${when(end)}` : `Since ${when(start)}`}</span>
+    <span>
+      <span class="title">{title}</span>
+      <span class="where">
+        {org}
+        {note && `, ${note}`}
+      </span>
+    </span>
+    <svg class="corner" viewBox="0 0 30 30" aria-hidden="true">
+      <path d="M4 4H26V17L17 26H4Z"></path>
+      <path d="M26 17H17V26"></path>
+    </svg>
+  </a>
+</li>

@@ -1,0 +1,60 @@
+---
+import type { FhirRecord } from '../record/fhir.ts';
+
+interface Props {
+  id: string;
+  name: string;
+  records: FhirRecord[];
+  /** Short names for the record links, needed when there is more than one record. */
+  labels?: string[];
+}
+const { id, name, records, labels = [] } = Astro.props;
+const types = [...new Set(records.map((record) => record.resourceType))].join(', ');
+
+const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const show = (record: FhirRecord) =>
+  escape(JSON.stringify(record, null, 2)).replace(/"(\w+)":/g, '<span class="key">"$1"</span>:');
+---
+
+<section class="panel" id={id} aria-label={name} tabindex="-1">
+  <div class="turn">
+    <div class="face front">
+      <a class="spine" href={`#${id}`}>
+        {name}
+      </a>
+      <div class="inside">
+        <slot />
+      </div>
+    </div>
+    <div class="face back">
+      <a class="spine" href={`#${id}-${records[0]?.id}`} aria-label={`${name}, ${types}`}>
+        {types}
+      </a>
+      <div class="inside">
+        {records.length > 1 && (
+          <ul class="picks sans">
+            {records.map((record, i) => (
+              <li>
+                <a href={`#${id}-${record.id}`}>{labels[i]}</a>
+              </li>
+            ))}
+          </ul>
+        )}
+        {records.map((record) => (
+          <div class="record" id={`${id}-${record.id}`}>
+            <pre tabindex="0" aria-label={`FHIR record ${record.resourceType}/${record.id}`} set:html={show(record)} />
+            <p class="sans">
+              <a class="tap" href={`/fhir/${record.resourceType}/${record.id}`}>
+                Open this record
+              </a>
+            </p>
+          </div>
+        ))}
+        <p class="note sans low">
+          Every version of this data passes HL7’s official FHIR R4 validator before it is published.{' '}
+          <a href="/fhir/bundle.json">Get all the records</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

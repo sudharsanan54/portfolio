@@ -3,11 +3,15 @@ import Page from '../layouts/Page.astro';
 ---
 
 <Page title="Page not found" description="There is no page at this address.">
-  <h1>No page here</h1>
-  <div>
-    <p class="lead">The address may be mistyped, or the page has moved.</p>
-    <p class="links">
-      <a href="/">Go to the first page</a>
-    </p>
-  </div>
+  <main class="notice">
+    <h1>No page here</h1>
+    <div>
+      <p class="lead">The address may be mistyped, or the page has moved.</p>
+      <p class="sans">
+        <a class="tap" href="/">
+          Go to the first page
+        </a>
+      </p>
+    </div>
+  </main>
 </Page>
