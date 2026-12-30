@@ -1,0 +1,7 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portfolio",
+  "compatibility_date": "2026-12-22",
+  // Files only for now. A small Worker script arrives with the contact form.
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+}

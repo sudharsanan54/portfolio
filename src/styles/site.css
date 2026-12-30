@@ -1,0 +1,73 @@
+@import '@fontsource/hedvig-letters-serif/latin-400.css';
+@import '@fontsource/hedvig-letters-sans/latin-400.css';
+
+:root {
+  --persimmon: #ff6b45;
+  --oxblood: #3b0a1e;
+  --paper: #fbf8f9;
+  --fold: #efe2e7;
+  --serif: 'Hedvig Letters Serif', Georgia, serif;
+  --sans: 'Hedvig Letters Sans', system-ui, sans-serif;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--persimmon);
+  color: var(--oxblood);
+  font: 18px/1.45 var(--serif);
+}
+
+h1,
+p {
+  margin: 0;
+  font-weight: 400;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--oxblood);
+  outline-offset: 3px;
+}
+
+main {
+  min-height: 100dvh;
+  padding: clamp(24px, 4.4vh, 48px) clamp(22px, 3.6vw, 56px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+h1 {
+  font-size: clamp(42px, 8.4vw, 124px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  max-width: 21em;
+  font-size: clamp(21px, 2vw, 27px);
+  line-height: 1.32;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  font-family: var(--sans);
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
