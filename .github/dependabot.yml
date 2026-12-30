@@ -9,6 +9,8 @@ updates:
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-major']
+      # Pinned to the browser in the cloud container, together with the playwright-core override.
+      - dependency-name: '@playwright/test'
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }

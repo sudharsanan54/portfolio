@@ -1,20 +1,17 @@
 # Runbook
 
-| What | Address                                                       |
-| ---- | ------------------------------------------------------------- |
-| Site | https://portfolio.sudharsanan.workers.dev (not connected yet) |
-| Host | Cloudflare Workers, Worker `portfolio`                        |
+| What | Address                                                        |
+| ---- | -------------------------------------------------------------- |
+| Site | https://portfolio.sudharsanan.workers.dev (live, not launched) |
+| Host | Cloudflare Workers, Worker `portfolio`                         |
 
-## First deployment
+## Host settings
 
-1. In Cloudflare, open **Workers & Pages**, choose **Create**, then connect to GitHub. Give Cloudflare access to this repository only.
-2. Name the Worker `portfolio`, exactly as in `wrangler.jsonc`.
-3. Build command: `npm run build`. Deploy command: `npx wrangler deploy`. Production branch: `main`.
-4. Run `SITE_URL=https://portfolio.sudharsanan.workers.dev npm run e2e`.
+Cloudflare builds this repository itself. Build command `npm run build`, deploy command `npx wrangler deploy`, production branch `main`. No secrets yet.
 
 ## Deploy
 
-Merge to `main` after the checks pass. Cloudflare builds and deploys it.
+Merge to `main` after the checks pass. Cloudflare builds and deploys it without waiting for the checks on `main`, so never merge a pull request that has a failing check. Then run `SITE_URL=https://portfolio.sudharsanan.workers.dev npm run e2e`.
 
 ## Roll back
 

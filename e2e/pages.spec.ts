@@ -42,3 +42,15 @@ test('no email address or phone number is published', async ({ request }) => {
   const html = await (await request.get('/')).text();
   expect(html).not.toMatch(/mailto:|tel:|[\w.+-]+@[\w-]+\.[a-z]{2,}/i);
 });
+
+test('each FHIR record is published at the address the bundle gives', async ({ request }) => {
+  const response = await request.get('/fhir/bundle.json');
+  expect(response.headers()['content-type']).toBe('application/fhir+json; charset=utf-8');
+  const { entry } = (await response.json()) as { entry: { fullUrl: string; resource: unknown }[] };
+  expect(entry.length).toBeGreaterThan(0);
+  for (const { fullUrl, resource } of entry) {
+    const record = await request.get(new URL(fullUrl).pathname);
+    expect(record.headers()['content-type']).toBe('application/fhir+json; charset=utf-8');
+    expect(await record.json()).toEqual(resource);
+  }
+});

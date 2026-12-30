@@ -5,3 +5,4 @@ dist
 preview
 package-lock.json
 test-results
+.cache
