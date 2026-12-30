@@ -6,6 +6,8 @@ The Living Record: one career, shown as a page and as valid FHIR R4. Read `docs/
 
 - `npm run dev`: work on pages
 - `npm run format`, `npm run types`, `npm run build`: run before every push
+- `npm test`: data rules and the quick FHIR check
+- `npm run fhir`: HL7's own validator on the built records. Needs Java 17; downloads about 200 MB once. Build first
 - `npm run e2e`: browser checks against `dist`, served by Wrangler with the real headers. Build first
 - `SITE_URL=https://... npm run e2e`: the same checks against a live site
 
@@ -13,7 +15,7 @@ The Living Record: one career, shown as a page and as valid FHIR R4. Read `docs/
 
 - Never invent facts, dates, numbers, quotes or client names. Ask the owner
 - Never publish an email address or phone number, or employer or client project details
-- The career is written once, as data. Both sides, the CV and search data come from it
+- The career is written once, in `src/record/career.ts`. Both sides, the CV and search data come from it. `src/record/fhir.ts` turns it into FHIR
 - Never use a `Patient` record, or say "valid FHIR" unless both validators passed
 - No crosses, heartbeats, stethoscopes or hospital blue
 - Free plans only. Ask before anything that costs money
@@ -23,6 +25,7 @@ The Living Record: one career, shown as a page and as valid FHIR R4. Read `docs/
 ## Traps
 
 - The content policy in `public/_headers` blocks inline scripts and styles, including `style="..."`
+- FHIR record files have no extension, so their address matches the one in the bundle. `public/_headers` gives them their type
 - `X-Robots-Tag: noindex` stays in `public/_headers` until launch. A test expects it, so change both together
 - `@astrojs/check` needs TypeScript 6. Don't move to 7 until it supports it
 - `overrides` in `package.json` replaces three libraries with known flaws. Remove it once `npm audit --audit-level=high` passes without it
