@@ -1,19 +1,164 @@
 ---
+import Fact from '../components/Fact.astro';
+import Panel from '../components/Panel.astro';
+import Timeline from '../components/Timeline.astro';
 import Page from '../layouts/Page.astro';
+import { awards, certificates, jobs, live, person, planned, skills, study } from '../record/career.ts';
+import { awardRecords, plans, practitioner, roles, sites, skillLists } from '../record/fhir.ts';
+
+const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const count = (list: unknown[]) => words[list.length] ?? String(list.length);
+const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+const employers = [...new Set(jobs.map((job) => job.org))];
 ---
 
 <Page
   title="Sudharsanan Padmanaban, Technical Leader"
   description="Technical Leader in Chennai, building healthcare and life sciences software."
 >
-  <h1>Sudharsanan Padmanaban</h1>
-  <div>
-    <p class="lead">
-      Technical Leader in Chennai, building healthcare and life sciences software for more than seven years.
-    </p>
-    <p class="links">
-      <a href="https://www.linkedin.com/in/sudharsananpadmanaban">LinkedIn</a>
-      <a href="https://github.com/sudharsanan54">GitHub</a>
-    </p>
+  <div class="leaflet">
+    <header class="sans">
+      <h1>
+        <a class="tap" href="#start">
+          {person.name}
+        </a>
+      </h1>
+      <nav class="switch" aria-label="Side of the record">
+        <a id="read" href="#start" aria-current="true">
+          Read
+        </a>
+        <a id="data" href="#start-sudharsanan">
+          FHIR R4
+        </a>
+      </nav>
+    </header>
+    <main class="fold">
+      <Panel id="start" name="Sudharsanan" records={[practitioner]}>
+        <h2 class="name">{person.name}</h2>
+        <div class="opening low">
+          <p class="lead">
+            {jobs[0]?.title} in {person.city}, building healthcare and life sciences software for more than seven years.
+          </p>
+          <a class="button sans" href="#start-sudharsanan">
+            Turn me over
+          </a>
+        </div>
+      </Panel>
+
+      <Panel id="work" name="Work" records={roles} labels={jobs.map((job) => job.title)}>
+        <h2>
+          {sentence(count(employers))} companies, {count(jobs)} roles
+        </h2>
+        <ul>
+          {jobs.map((job) => (
+            <Fact {...job} href={`#work-${job.id}`} />
+          ))}
+        </ul>
+        <Timeline />
+      </Panel>
+
+      <Panel id="study" name="Study" records={[practitioner]}>
+        <h2>Computer science, then forensics</h2>
+        <ul class="low">
+          {study.map((course) => (
+            <Fact {...course} href="#study-sudharsanan" />
+          ))}
+        </ul>
+      </Panel>
+
+      <Panel id="skills" name="Skills" records={skillLists} labels={skills.map((list) => list.title)}>
+        <h2>I build it, then try to break it</h2>
+        <div class="columns low">
+          {skills.map((list) => (
+            <div>
+              <h3>{list.title}</h3>
+              <ul class="big">
+                {list.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </Panel>
+
+      <Panel
+        id="projects"
+        name="Projects"
+        records={[...sites, ...plans]}
+        labels={[...live, ...planned].map((p) => p.name)}
+      >
+        <h2>
+          {sentence(count(live))} sites open, {count(planned)} on the way
+        </h2>
+        <div class="columns">
+          <div>
+            <h3>Open now</h3>
+            <ul class="sites">
+              {live.map((site) => (
+                <li>
+                  <a href={site.url}>{site.name}</a>
+                  <p>{site.line}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>Being designed</h3>
+            <ul class="sites">
+              {planned.map((plan) => (
+                <li>
+                  <span>{plan.name}</span>
+                  <p>{plan.line}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Panel>
+
+      <Panel
+        id="recognition"
+        name="Recognition"
+        records={[practitioner, ...awardRecords]}
+        labels={['Certificates', ...awards.map((award) => award.title)]}
+      >
+        <h2>Certified {count(certificates)} times, thanked twice</h2>
+        <div class="columns low">
+          <div>
+            <h3>Certificates</h3>
+            <ul class="big">
+              {certificates.map((name) => (
+                <li>{name}</li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3>Awards</h3>
+            <ul class="big">
+              {awards.map((award) => (
+                <li>{award.title}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </Panel>
+
+      <Panel id="contact" name="Contact" records={[practitioner]}>
+        <h2>Find me here</h2>
+        <ul class="big low">
+          <li>
+            <a href={person.linkedin}>LinkedIn</a>
+          </li>
+          <li>
+            <a href={person.github}>GitHub</a>
+          </li>
+        </ul>
+      </Panel>
+    </main>
   </div>
 </Page>
+
+<script>
+  import '../scripts/leaflet.ts';
+</script>

@@ -26,6 +26,8 @@ The Living Record: one career, shown as a page and as valid FHIR R4. Read `docs/
 
 - The content policy in `public/_headers` blocks inline scripts and styles, including `style="..."`
 - FHIR record files have no extension, so their address matches the one in the bundle. `public/_headers` gives them their type
+- The leaflet keeps no state of its own: every control is a link, and `src/scripts/leaflet.ts` draws the address. Don't add click handlers that change what is showing
+- Leaflet styles apply only under `@media (scripting: enabled)`, so the page still reads well without scripts. A test covers it
 - `X-Robots-Tag: noindex` stays in `public/_headers` until launch. A test expects it, so change both together
 - `@astrojs/check` needs TypeScript 6. Don't move to 7 until it supports it
 - `overrides` in `package.json` replaces three libraries with known flaws. Remove it once `npm audit --audit-level=high` passes without it

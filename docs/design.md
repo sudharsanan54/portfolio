@@ -77,7 +77,7 @@ What I tested on 29 December:
 - It gave one recommendation for each record: include a short readable summary. The build will add one to every record from the reading side's own words, so each record carries both sides
 - It ran without HL7's online code service, so codes from outside FHIR's own lists were not checked. We use none today
 
-The site says "Checked with the official HL7 validator" with the date only when both checks have passed.
+The data side says that every version passes HL7's validator before it is published. That stays true only while no pull request is merged with a failing check.
 
 ## 5. Projects
 

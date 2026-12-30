@@ -18,6 +18,7 @@
   "dependencies": {
     "@fontsource/hedvig-letters-sans": "5.3.2",
     "@fontsource/hedvig-letters-serif": "5.3.2",
+    "@fontsource/spline-sans-mono": "5.3.1",
     "astro": "7.5.3"
   },
   "devDependencies": {

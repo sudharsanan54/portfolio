@@ -1,0 +1,43 @@
+---
+import { jobs, study } from '../record/career.ts';
+
+const time = (date: string) => Date.parse(date);
+const now = Date.now();
+const from = Math.min(...study.map((s) => time(s.start)));
+const at = (t: number) => ((t - from) / (now - from)) * 100;
+
+// Jobs run newest first, so an employer's last entry is where it began.
+const employers = [...new Set(jobs.map((job) => job.org))].map((org) => {
+  const own = jobs.filter((job) => job.org === org);
+  return { name: org, start: own.at(-1)?.start ?? '', end: own[0]?.end };
+});
+const courses = study.map((s) => ({ name: s.title.match(/^[BM]Sc/)?.[0] ?? 'School', start: s.start, end: s.end }));
+
+const bars = [
+  ...employers.map((bar) => ({ ...bar, y: 4, kind: bar.end ? 'past' : 'current' })),
+  ...courses.reverse().map((bar) => ({ ...bar, y: 40, kind: 'study' })),
+].map(({ start, end, ...bar }) => {
+  const x = at(time(start));
+  return { ...bar, year: start.slice(0, 4), x, width: at(end ? time(end) : now) - x };
+});
+const years = [...new Map(bars.map((bar) => [bar.year, bar.x]))];
+---
+
+<svg class="timeline low" height="96" aria-hidden="true">
+  {bars.map((bar) => (
+    <svg x={`${bar.x}%`} y={bar.y} width={`${bar.width}%`} height="30">
+      <rect class={bar.kind} width="100%" height="30" />
+      <text class={bar.kind} x="8" y="20">
+        {bar.name}
+      </text>
+    </svg>
+  ))}
+  {years.map(([year, x]) => (
+    <text class="year" x={`${x}%`} y="91">
+      {year}
+    </text>
+  ))}
+  <text class="year end" x="100%" y="91">
+    now
+  </text>
+</svg>
