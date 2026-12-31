@@ -9,6 +9,8 @@ import { awardRecords, plans, practitioner, roles, sites, skillLists } from '../
 const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const count = (list: unknown[]) => words[list.length] ?? String(list.length);
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+// A site gets a link to its project page once that page exists.
+const pages = Object.keys(import.meta.glob('./projects/*.astro')).map((path) => path.replace(/^.*\/|\.astro$/g, ''));
 const employers = [...new Set(jobs.map((job) => job.org))];
 ---
 
@@ -39,9 +41,14 @@ const employers = [...new Set(jobs.map((job) => job.org))];
           <p class="lead">
             {jobs[0]?.title} in {person.city}, building healthcare and life sciences software for more than seven years.
           </p>
-          <a class="button sans" href="#start-sudharsanan">
-            Turn me over
-          </a>
+          <div class="actions sans">
+            <a class="button" href="#start-sudharsanan">
+              Turn me over
+            </a>
+            <a class="tap" href="/cv/">
+              Read my CV
+            </a>
+          </div>
         </div>
       </Panel>
 
@@ -99,6 +106,11 @@ const employers = [...new Set(jobs.map((job) => job.org))];
                 <li>
                   <a href={site.url}>{site.name}</a>
                   <p>{site.line}</p>
+                  {pages.includes(site.id) && (
+                    <p>
+                      <a href={`/projects/${site.id}/`}>How {site.name} was built</a>
+                    </p>
+                  )}
                 </li>
               ))}
             </ul>
@@ -152,6 +164,9 @@ const employers = [...new Set(jobs.map((job) => job.org))];
           </li>
           <li>
             <a href={person.github}>GitHub</a>
+          </li>
+          <li>
+            <a href="/cv/">CV</a>
           </li>
         </ul>
       </Panel>

@@ -8,6 +8,7 @@ The Living Record: one career, shown as a page and as valid FHIR R4. Read `docs/
 - `npm run format`, `npm run types`, `npm run build`: run before every push
 - `npm test`: data rules and the quick FHIR check
 - `npm run fhir`: HL7's own validator on the built records. Needs Java 17; downloads about 200 MB once. Build first
+- `npm run cv`: remake the CV as a PDF. Run it after a build whenever a test says the PDF is out of date, then build again
 - `npm run e2e`: browser checks against `dist`, served by Wrangler with the real headers. Build first
 - `SITE_URL=https://... npm run e2e`: the same checks against a live site
 
@@ -15,6 +16,7 @@ The Living Record: one career, shown as a page and as valid FHIR R4. Read `docs/
 
 - Never invent facts, dates, numbers, quotes or client names. Ask the owner
 - Never publish an email address or phone number, or employer or client project details
+- A project page goes in `src/pages/projects/<id>.astro`, and the leaflet links to it by itself. Only facts from that project's own documents, and "What I learned" only in the owner's words
 - The career is written once, in `src/record/career.ts`. Both sides, the CV and search data come from it. `src/record/fhir.ts` turns it into FHIR
 - Never use a `Patient` record, or say "valid FHIR" unless both validators passed
 - No crosses, heartbeats, stethoscopes or hospital blue

@@ -1,8 +1,12 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 for (const [path, heading, status] of [
   ['/', 'Sudharsanan Padmanaban', 200],
+  ['/cv/', 'Sudharsanan Padmanaban', 200],
+  ['/projects/dues/', 'Dues', 200],
   ['/nothing-here', 'No page here', 404],
 ] as const) {
   test(`${path} loads cleanly`, async ({ page, baseURL }) => {
@@ -39,8 +43,16 @@ test('security headers are sent, and search engines stay away until launch', asy
 });
 
 test('no email address or phone number is published', async ({ request }) => {
-  const html = await (await request.get('/')).text();
-  expect(html).not.toMatch(/mailto:|tel:|[\w.+-]+@[\w-]+\.[a-z]{2,}/i);
+  for (const path of ['/', '/cv/', '/projects/dues/'])
+    expect(await (await request.get(path)).text()).not.toMatch(/mailto:|tel:|[\w.+-]+@[\w-]+\.[a-z]{2,}/i);
+});
+
+test('the CV as a PDF says the same as the page', async ({ request }) => {
+  const [main = ''] = (await (await request.get('/cv/')).text()).match(/<main[\s\S]*<\/main>/) ?? [];
+  const made = readFileSync('src/cv.sha256', 'utf8').trim();
+  expect(createHash('sha256').update(main).digest('hex'), 'Run: npm run build && npm run cv').toBe(made);
+  const pdf = await request.get('/sudharsanan-padmanaban-cv.pdf');
+  expect(pdf.headers()['content-type']).toBe('application/pdf');
 });
 
 test('each FHIR record is published at the address the bundle gives', async ({ request }) => {

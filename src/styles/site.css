@@ -121,9 +121,188 @@ a {
 }
 
 .notice a,
-#start .front {
+#start .front a {
   text-decoration-color: currentcolor;
   outline-color: var(--oxblood);
+}
+
+/* Project pages */
+.sheet {
+  min-height: 100dvh;
+  background: var(--paper);
+}
+
+.band {
+  display: grid;
+  justify-items: start;
+  gap: 24px;
+  padding: 20px clamp(22px, 6vw, 88px) 48px;
+  background: var(--persimmon);
+  text-decoration-color: currentcolor;
+}
+
+.band a {
+  text-decoration-color: currentcolor;
+  outline-color: var(--oxblood);
+}
+
+.story {
+  display: grid;
+  gap: 44px;
+  max-width: 1180px;
+  padding: 44px clamp(22px, 6vw, 88px) 72px;
+}
+
+.story h2 {
+  margin-bottom: 12px;
+  font-size: 28px;
+  letter-spacing: 0;
+}
+
+.story p,
+.story dd {
+  max-width: 40em;
+  margin: 0;
+}
+
+.story dl {
+  margin: 0;
+}
+
+.story dt {
+  margin-top: 18px;
+  font-size: 21px;
+}
+
+.flow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  padding: 16px 18px;
+  background: var(--fold);
+  font-size: 17px;
+}
+
+.flow strong {
+  display: block;
+  font-size: 21px;
+  font-weight: 400;
+}
+
+/* The CV, on screen and on paper */
+.cv-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 20px;
+  padding: 12px clamp(22px, 6vw, 88px);
+  background: var(--persimmon);
+}
+
+.cv-bar a {
+  outline-color: var(--oxblood);
+  text-decoration-color: currentcolor;
+}
+
+.cv {
+  min-height: 100dvh;
+  padding: 44px clamp(22px, 6vw, 88px) 72px;
+  background: var(--paper);
+}
+
+.cv > * {
+  max-width: 900px;
+}
+
+.cv h1 {
+  margin-bottom: 8px;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.cv > p + p {
+  margin-top: 12px;
+}
+
+.cv h2 {
+  margin: 30px 0 8px;
+  font-size: 25px;
+  letter-spacing: 0;
+}
+
+.cv dl {
+  margin: 0;
+}
+
+.cv dl div {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 4px 20px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line);
+}
+
+.cv dt {
+  color: var(--quiet);
+}
+
+.cv dd {
+  margin: 0;
+}
+
+.cv strong {
+  font-weight: 400;
+  color: var(--oxblood);
+}
+
+@media (max-width: 600px) {
+  .cv dl div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm 17mm;
+  }
+
+  body,
+  .cv {
+    min-height: 0;
+    padding: 0;
+    background: none;
+    font-size: 10.5pt;
+    line-height: 1.38;
+  }
+
+  .cv-bar {
+    display: none;
+  }
+
+  .cv h1 {
+    font-size: 26pt;
+  }
+
+  .cv h2 {
+    margin-top: 14pt;
+    font-size: 14pt;
+    break-after: avoid;
+  }
+
+  .cv dl div {
+    grid-template-columns: 38mm minmax(0, 1fr);
+    padding: 3.5pt 0;
+    break-inside: avoid;
+  }
 }
 
 /* The leaflet. Without scripts, everything is open: each panel's page, then its data. */
@@ -211,6 +390,12 @@ header a {
   flex-wrap: wrap;
   align-items: end;
   gap: 22px 48px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
 }
 
 .columns {

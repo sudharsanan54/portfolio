@@ -108,3 +108,14 @@ test.describe('without scripts', () => {
       await expect(page.locator(`.front a[href="${url}"]`)).toBeVisible();
   });
 });
+
+test('the CV and a project page are one click away, and lead back', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'Read my CV' }).click();
+  await expect(page).toHaveURL('/cv/');
+  await page.getByRole('link', { name: 'Back to the leaflet' }).click();
+  await page.goto('/#projects');
+  await page.getByRole('link', { name: 'How Dues was built' }).click();
+  await page.getByRole('link', { name: 'Back to projects' }).click();
+  await expect(front(page, 'projects')).toBeVisible();
+});
