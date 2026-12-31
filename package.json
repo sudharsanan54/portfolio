@@ -10,7 +10,7 @@
     "build": "astro build",
     "types": "astro check",
     "format": "prettier --check .",
-    "test": "node --test \"src/**/*.test.ts\"",
+    "test": "node --test \"{src,worker}/**/*.test.ts\"",
     "fhir": "scripts/check-fhir.sh",
     "cv": "node scripts/make-cv.mjs",
     "serve": "wrangler dev --port 8787",

@@ -567,6 +567,63 @@ header a {
   text-anchor: end;
 }
 
+form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 18px 28px;
+  max-width: 760px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-size: 16px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-height: 50px;
+  padding: 11px 14px;
+  border: 1.5px solid var(--oxblood);
+  border-radius: 0;
+  background: #fff;
+  color: inherit;
+  font: 18px var(--sans);
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+button {
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.problem {
+  min-height: 1.5em;
+  color: #a3140b;
+}
+
+/* The spam check needs scripts, so the form does too. */
+@media (scripting: none) {
+  form {
+    display: none;
+  }
+}
+
 .picks {
   display: flex;
   flex-wrap: wrap;

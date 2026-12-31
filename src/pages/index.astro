@@ -5,6 +5,10 @@ import Timeline from '../components/Timeline.astro';
 import Page from '../layouts/Page.astro';
 import { awards, certificates, jobs, live, person, planned, skills, study } from '../record/career.ts';
 import { awardRecords, plans, practitioner, roles, sites, skillLists } from '../record/fhir.ts';
+import { message } from '../record/message.ts';
+
+// Cloudflare's public test key. Replace it with the real widget's key, which is public too.
+const turnstileKey = '1x00000000000000000000AA';
 
 const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const count = (list: unknown[]) => words[list.length] ?? String(list.length);
@@ -156,19 +160,35 @@ const employers = [...new Set(jobs.map((job) => job.org))];
         </div>
       </Panel>
 
-      <Panel id="contact" name="Contact" records={[practitioner]}>
-        <h2>Find me here</h2>
-        <ul class="big low">
-          <li>
-            <a href={person.linkedin}>LinkedIn</a>
-          </li>
-          <li>
-            <a href={person.github}>GitHub</a>
-          </li>
-          <li>
-            <a href="/cv/">CV</a>
-          </li>
-        </ul>
+      <Panel id="contact" name="Contact" records={[message()]} published={false}>
+        <h2>Write to me</h2>
+        <form class="sans" id="contact-form" action="/api/contact" method="post" novalidate>
+          <label>
+            Your name
+            <input name="name" autocomplete="name" maxlength="80" required />
+          </label>
+          <label>
+            Your email
+            <input name="email" type="email" autocomplete="email" maxlength="200" required />
+          </label>
+          <label class="wide">
+            Message
+            <textarea name="message" maxlength="2000" required></textarea>
+          </label>
+          <div class="wide" id="spam-check" data-key={turnstileKey}></div>
+          <div class="actions wide">
+            <button class="button">Send message</button>
+            <a class="tap" href="#contact-message">
+              See it as data
+            </a>
+          </div>
+          <p class="problem wide" role="alert"></p>
+        </form>
+        <p class="sans low">
+          Your email address is used only to reply, and this site does not keep a copy. You can also find me on{' '}
+          <a href={person.linkedin}>LinkedIn</a> and <a href={person.github}>GitHub</a>, or read{' '}
+          <a href="/cv/">my CV</a>.
+        </p>
       </Panel>
     </main>
   </div>
@@ -176,4 +196,5 @@ const employers = [...new Set(jobs.map((job) => job.org))];
 
 <script>
   import '../scripts/leaflet.ts';
+  import '../scripts/contact.ts';
 </script>

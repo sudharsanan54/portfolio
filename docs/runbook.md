@@ -7,7 +7,27 @@
 
 ## Host settings
 
-Cloudflare builds this repository itself. Build command `npm run build`, deploy command `npx wrangler deploy`, production branch `main`. No secrets yet.
+Cloudflare builds this repository itself. Build command `npm run build`, deploy command `npx wrangler deploy`, production branch `main`.
+
+The contact form needs three secrets. They are in the Worker's **Settings**, under **Variables and Secrets**, each with the type **Secret**. Deploys keep them.
+
+| Name               | What it is                                                                                              |
+| ------------------ | ------------------------------------------------------------------------------------------------------- |
+| `TURNSTILE_SECRET` | Secret key of the Turnstile widget for `portfolio.sudharsanan.workers.dev`                              |
+| `RESEND_API_KEY`   | Resend key with sending access only                                                                     |
+| `CONTACT_TO`       | Address that receives messages. Without a domain in Resend, it must be the Resend account's own address |
+
+The widget's site key is public and is in `src/pages/index.astro`.
+
+## The form is not working
+
+| It says                 | Look at                                                                                                        |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Not ready yet           | A secret is missing                                                                                            |
+| Spam check did not pass | The site key and `TURNSTILE_SECRET` must be from the same widget, and the widget must list this site's address |
+| Not sent                | The Worker's **Logs** show the status from Resend. 401 or 403 means the key or the recipient address           |
+
+To change a key, make a new one, replace the secret, send a test message, then delete the old key.
 
 ## Deploy
 
