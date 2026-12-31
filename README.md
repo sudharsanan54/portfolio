@@ -2,7 +2,7 @@
 
 A career that reads as a page and, turned over, as valid FHIR R4 data.
 
-**Status:** the leaflet, the CV and the first project page work. The contact form and live signs come next. Not launched.
+**Status:** the leaflet, the CV, the first project page and the contact form work. Final checks come next. Not launched.
 
 - [Design](docs/design.md), approved 29 December 2026
 - [Decisions](docs/decisions)
@@ -27,10 +27,8 @@ npm run e2e
 
 ## How it fits together
 
-Astro builds plain files, and Cloudflare serves them. No server runs yet. A small Worker is added with the contact form.
+Astro builds plain files, and Cloudflare serves them. The contact form is the only part with a server: a small Worker in `worker/` checks each message and emails it to the owner.
 
 The leaflet is ordinary links. The address says what is showing: `/#work` is a panel, and `/#work-programmer` is one of its records. The styles open what the address points at, and a script of about 1 KB adds small comforts. With scripts turned off, every panel is simply open.
 
 The career is written once in `src/record/career.ts`, and `src/record/fhir.ts` turns it into FHIR R4. Each record is published at its own address, such as `/fhir/Practitioner/sudharsanan`, and all of them in `/fhir/bundle.json`. Every push checks them twice: `npm test` for structure, and `npm run fhir` with HL7's own validator (needs Java 17).
-
-To see the full design, open `preview/portfolio-preview.html` in a browser.

@@ -7,8 +7,10 @@ interface Props {
   records: FhirRecord[];
   /** Short names for the record links, needed when there is more than one record. */
   labels?: string[];
+  /** False for the contact form's record, which only exists in the visitor's browser. */
+  published?: boolean;
 }
-const { id, name, records, labels = [] } = Astro.props;
+const { id, name, records, labels = [], published = true } = Astro.props;
 const types = [...new Set(records.map((record) => record.resourceType))].join(', ');
 
 const escape = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -43,17 +45,26 @@ const show = (record: FhirRecord) =>
         {records.map((record) => (
           <div class="record" id={`${id}-${record.id}`}>
             <pre tabindex="0" aria-label={`FHIR record ${record.resourceType}/${record.id}`} set:html={show(record)} />
-            <p class="sans">
-              <a class="tap" href={`/fhir/${record.resourceType}/${record.id}`}>
-                Open this record
-              </a>
-            </p>
+            {published && (
+              <p class="sans">
+                <a class="tap" href={`/fhir/${record.resourceType}/${record.id}`}>
+                  Open this record
+                </a>
+              </p>
+            )}
           </div>
         ))}
-        <p class="note sans low">
-          Every version of this data passes HL7’s official FHIR R4 validator before it is published.{' '}
-          <a href="/fhir/bundle.json">Get all the records</a>
-        </p>
+        {published ? (
+          <p class="note sans low">
+            Every version of this data passes HL7’s official FHIR R4 validator before it is published.{' '}
+            <a href="/fhir/bundle.json">Get all the records</a>
+          </p>
+        ) : (
+          <div class="note sans low">
+            <p id="sent" role="status" />
+            <p>This record fills in as you write on the other side. It stays in your browser and is never published.</p>
+          </div>
+        )}
       </div>
     </div>
   </div>

@@ -2,7 +2,7 @@
 
 Status: **approved by the owner on 29 December 2026.**
 
-Look and feel: open `preview/portfolio-preview.html`. Seven panels work on both sides, and one project page (Dues) is drawn. Its text comes from your LinkedIn details, the plan and your live sites' own descriptions.
+The approved clickable preview has been replaced by the site itself. It is in the [first commit](https://github.com/sudharsanan54/portfolio/tree/8a4702ce019cc0b5bd2cd539b8d1eb85533d5a71/preview).
 
 ## 1. Purpose
 
@@ -36,7 +36,7 @@ The idea is a **folded leaflet with two sides**. One side is for people, the oth
 | **Work**         | Four roles, and a timeline with the MSc running alongside                 |
 | **Study**        | MSc, BSc, school                                                          |
 | **Skills**       | What you build with, and what you break things with                       |
-| **Projects**     | Five sites open, four being designed, with a live sign for each open site |
+| **Projects**     | Five sites open, four being designed                                      |
 | **Recognition**  | Five certificates, two awards                                             |
 | **Contact**      | Form, LinkedIn, GitHub. No email address or phone number                  |
 | **Project page** | One per project: problem, how it fits together, choices, what you learned |
@@ -84,31 +84,27 @@ The data side says that every version passes HL7's validator before it is publis
 - Lines about each site come from the site's own description. You approve the wording
 - **Project pages** need your words for what you learned. Until you give them, the section is left out
 - A project moves from "being designed" to "open now" by changing one line of data
-- **Live signs** say "Up" or "Not answering" in words, with the time of the last check. If the check itself fails, the sign says "Not checked" and never guesses
+- **No live signs.** The owner decided on 31 December 2026 not to add uptime monitors
 - **SPA Tours** is left out until you decide
 
 ## 6. How it is built
 
-| Part                   | Choice                                         | Why                                                          |
-| ---------------------- | ---------------------------------------------- | ------------------------------------------------------------ |
-| Pages                  | Astro 7 and TypeScript, fully prebuilt         | Fast, never sleeps, and requests for prebuilt files are free |
-| Interaction            | Small plain scripts, no UI framework           | Two behaviours don't need one                                |
-| Contact and live signs | One small Cloudflare Worker with two addresses | The only parts that need a server                            |
-| Spam check             | Cloudflare Turnstile                           | Free, and usually needs no puzzle                            |
-| Email                  | Resend                                         | Already connected                                            |
-| Site checks            | UptimeRobot                                    | Already connected; 1 of 50 monitors in use                   |
+| Part         | Choice                                 | Why                                                          |
+| ------------ | -------------------------------------- | ------------------------------------------------------------ |
+| Pages        | Astro 7 and TypeScript, fully prebuilt | Fast, never sleeps, and requests for prebuilt files are free |
+| Interaction  | Small plain scripts, no UI framework   | Two behaviours don't need one                                |
+| Contact form | One small Cloudflare Worker            | The only part that needs a server                            |
+| Spam check   | Cloudflare Turnstile                   | Free, and usually needs no puzzle                            |
+| Email        | Resend                                 | Already connected                                            |
 
 **Limits that shape it**
 
-| Limit                                                                      | What we do                                                                 |
-| -------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Workers Free: 100,000 requests a day, shared with BatchWatch and TrustDesk | Only the form and live signs use any                                       |
-| Workers Free: 5 timed jobs per account, shared                             | Use none. Live signs refresh when someone visits, at most every 10 minutes |
-| Resend without a domain delivers only to your own account's address        | Enough for this form. Visitors get no automatic reply                      |
-| Resend Free: 100 emails a day, shared with your other projects             | Limit messages per visitor                                                 |
-| UptimeRobot Free: 10 API calls a minute                                    | One saved answer serves every visitor                                      |
-
-**Still to confirm while building:** which UptimeRobot figures a read-only key can read, and whether Cloudflare's own rate limiter is on the free plan. If not, live signs show up or down without a percentage, and Turnstile carries more of the spam protection.
+| Limit                                                                      | What we do                                            |
+| -------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Workers Free: 100,000 requests a day, shared with BatchWatch and TrustDesk | Only the form uses any                                |
+| Workers Free: 5 timed jobs per account, shared                             | Use none                                              |
+| Resend without a domain delivers only to your own account's address        | Enough for this form. Visitors get no automatic reply |
+| Resend Free: 100 emails a day, shared with your other projects             | Limit messages per visitor                            |
 
 ## 7. Contact form
 
@@ -159,7 +155,7 @@ Each slice is a pull request with checks and a preview.
 2. **The record:** data file, both FHIR checks, published record files
 3. **The leaflet:** seven panels, the turn, follow a fact, phone layout, no-script version
 4. **Projects and CV:** project pages, printable CV and PDF
-5. **Contact and live signs:** Worker, Turnstile, Resend, UptimeRobot
+5. **Contact form:** Worker, Turnstile, Resend
 6. **Polish and review:** accessibility, speed, search, code review, security review
 7. **Launch:** after the other five sites, unless you say otherwise
 
@@ -179,8 +175,6 @@ Skills in the repository: Ponytail, UI UX Pro Max, frontend design and web desig
 - What you learned from each project, in your words
 - Do you want a photo? The design works without one
 
-**Before slice 5:** your yes to six new free UptimeRobot monitors, one for each open site and one for this one.
-
 ## 13. Sources
 
-[Workers limits](https://developers.cloudflare.com/workers/platform/limits/), [static asset pricing](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), [Turnstile](https://developers.cloudflare.com/turnstile/get-started/), [Resend without a domain](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain), [UptimeRobot API](https://uptimerobot.com/blog/introducing-the-uptimerobot-v3-api). Checked 29 December 2026. Resend's daily figure comes from the approved plan.
+[Workers limits](https://developers.cloudflare.com/workers/platform/limits/), [static asset pricing](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), [Turnstile](https://developers.cloudflare.com/turnstile/get-started/), [Resend without a domain](https://resend.com/docs/knowledge-base/403-error-resend-dev-domain). Checked 29 December 2026. Resend's daily figure comes from the approved plan.

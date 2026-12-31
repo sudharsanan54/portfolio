@@ -61,4 +61,4 @@ jobs:
       - name: Secrets, in the whole history
         run: docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.30.1 git /repo --redact --no-banner
       - name: Code scan
-        run: docker run --rm -v "$PWD:/src" semgrep/semgrep:1.190.0 semgrep scan --config p/default --error --metrics off --exclude .claude --exclude preview
+        run: docker run --rm -v "$PWD:/src" semgrep/semgrep:1.190.0 semgrep scan --config p/default --error --metrics off --exclude .claude

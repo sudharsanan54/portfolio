@@ -4,6 +4,7 @@ import { indexStructureDefinitionBundle, validateResource } from '@medplum/core'
 import { readJson } from '@medplum/definitions';
 import * as career from './career.ts';
 import { bundle, records, roles } from './fhir.ts';
+import { message } from './message.ts';
 
 for (const file of ['types', 'resources']) indexStructureDefinitionBundle(readJson(`fhir/r4/profiles-${file}.json`));
 
@@ -11,7 +12,8 @@ const base = 'https://example.org/fhir';
 const validate = (resource: unknown) => validateResource(resource as Parameters<typeof validateResource>[0]);
 
 test('every record has the structure FHIR R4 asks for', () => {
-  for (const record of [...records, bundle(base)]) validate(record);
+  const sent = message({ name: 'Asha', text: 'Hello', sent: '2026-12-31T10:00:00Z' });
+  for (const record of [...records, bundle(base), message(), sent]) validate(record);
 });
 
 test('the structure check rejects a broken record', () => {
