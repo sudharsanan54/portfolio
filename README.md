@@ -29,7 +29,7 @@ npm run e2e
 
 Astro builds plain files, and Cloudflare serves them. No server runs yet. A small Worker is added with the contact form.
 
-The leaflet is ordinary links. The address says what is showing: `/#work` is a panel, and `/#work-programmer` is one of its records. A script of about 1 KB draws that address, and without it every panel is simply open.
+The leaflet is ordinary links. The address says what is showing: `/#work` is a panel, and `/#work-programmer` is one of its records. The styles open what the address points at, and a script of about 1 KB adds small comforts. With scripts turned off, every panel is simply open.
 
 The career is written once in `src/record/career.ts`, and `src/record/fhir.ts` turns it into FHIR R4. Each record is published at its own address, such as `/fhir/Practitioner/sudharsanan`, and all of them in `/fhir/bundle.json`. Every push checks them twice: `npm test` for structure, and `npm run fhir` with HL7's own validator (needs Java 17).
 

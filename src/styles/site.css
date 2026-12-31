@@ -604,7 +604,9 @@ pre {
   font-size: 15px;
 }
 
-/* With scripts: one panel open at a time, and one side showing. */
+/* With scripts: one panel open at a time, and one side showing.
+   The address decides which, here and not in the script, so the leaflet still works if the script never arrives.
+   A panel is open if it, or one of its records, is the target. Without a target, the first one is. */
 @media (scripting: enabled) {
   .switch {
     display: flex;
@@ -640,7 +642,7 @@ pre {
     transition: transform 0.8s var(--ease) var(--delay, 0s);
   }
 
-  .over .turn {
+  .leaflet:has(.record:target) .turn {
     transform: rotateY(180deg);
   }
 
@@ -649,7 +651,8 @@ pre {
   }
 
   .face {
-    overflow: hidden;
+    /* Not hidden: the browser could still scroll that to reach a record. */
+    overflow: clip;
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
     /* The hidden side leaves at the halfway point of the turn. */
@@ -660,17 +663,18 @@ pre {
     transform: rotateY(180deg);
   }
 
-  .leaflet:not(.over) .back,
-  .over .front {
+  .leaflet:not(:has(.record:target)) .back,
+  .leaflet:has(.record:target) .front {
     visibility: hidden;
   }
 
-  .open .spine {
+  .panel:is(:target, :has(:target), .fold:not(:has(:target)) > :first-child) .spine {
     opacity: 0;
     visibility: hidden;
   }
 
-  .record:not(.chosen) {
+  .panel:has(.record:target) .record:not(:target),
+  .panel:not(:has(.record:target)) .record ~ .record {
     display: none;
   }
 }
@@ -696,7 +700,7 @@ pre {
     transition: flex 0.6s var(--ease);
   }
 
-  .panel.open {
+  .panel:is(:target, :has(:target), .fold:not(:has(:target)) > :first-child) {
     flex: 1 1 0;
   }
 
@@ -723,7 +727,7 @@ pre {
     transition: opacity 0.3s;
   }
 
-  .open .inside {
+  .panel:is(:target, :has(:target), .fold:not(:has(:target)) > :first-child) .inside {
     visibility: inherit;
     opacity: 1;
     transition-delay: 0.25s;
@@ -746,7 +750,7 @@ pre {
     padding: 0 22px;
   }
 
-  .open .spine {
+  .panel:is(:target, :has(:target), .fold:not(:has(:target)) > :first-child) .spine {
     display: none;
   }
 
@@ -754,9 +758,9 @@ pre {
     min-height: 480px;
   }
 
-  .panel:not(.open) .inside,
-  .leaflet:not(.over) .back .inside,
-  .over .front .inside {
+  .panel:not(:target, :has(:target), .fold:not(:has(:target)) > :first-child) .inside,
+  .leaflet:not(:has(.record:target)) .back .inside,
+  .leaflet:has(.record:target) .front .inside {
     display: none;
   }
 }

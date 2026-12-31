@@ -4,6 +4,7 @@ export const person = {
   name: 'Sudharsanan Padmanaban',
   city: 'Chennai',
   state: 'Tamil Nadu',
+  work: 'building healthcare and life sciences software for more than seven years',
   linkedin: 'https://www.linkedin.com/in/sudharsananpadmanaban',
   github: 'https://github.com/sudharsanan54',
 };
@@ -50,9 +51,15 @@ export const study: (Dated & { note: string })[] = [
     end: '2015-05',
   },
 ];
+// `plain` is the name used on the CV.
 export const skills = [
-  { id: 'skills-build', title: 'Build', items: ['.NET Core', 'Angular', 'MS SQL Server', 'PostgreSQL', 'FHIR R4'] },
-  { id: 'skills-break', title: 'Break', items: ['Burp Suite', 'OWASP ZAP', 'Nmap'] },
+  {
+    id: 'skills-build',
+    title: 'Build',
+    plain: 'Software',
+    items: ['.NET Core', 'Angular', 'MS SQL Server', 'PostgreSQL', 'FHIR R4'],
+  },
+  { id: 'skills-break', title: 'Break', plain: 'Security testing', items: ['Burp Suite', 'OWASP ZAP', 'Nmap'] },
 ];
 export const certificates = [
   'Microsoft Web API',

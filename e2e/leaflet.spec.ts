@@ -82,6 +82,18 @@ test('every panel is accessible and fits, on both sides', async ({ page }) => {
     }
 });
 
+test('still opens and turns when its script never arrives', async ({ page }) => {
+  await page.route('**/*.js', (route) => route.abort());
+  await page.goto('/');
+  await expect(front(page, 'start')).toBeVisible();
+  await page.locator('#work .front .spine').click();
+  await expect(front(page, 'work')).toBeVisible();
+  await expect(page.locator('.inside:visible')).toHaveCount(1);
+  await page.locator('#work .fact', { hasText: 'Programmer Analyst' }).click();
+  await expect(back(page, 'work')).toBeVisible();
+  await expect(page.locator('#work .record:visible pre')).toContainText('"id": "programmer-analyst"');
+});
+
 test.describe('without scripts', () => {
   test.use({ javaScriptEnabled: false });
 
