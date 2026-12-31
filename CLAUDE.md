@@ -32,5 +32,5 @@ The Living Record: one career, shown as a page and as valid FHIR R4. Read `docs/
 - Leaflet styles apply only under `@media (scripting: enabled)`, so the page still reads well without scripts. A test covers it
 - `X-Robots-Tag: noindex` stays in `public/_headers` until launch. A test expects it, so change both together
 - `@astrojs/check` needs TypeScript 6. Don't move to 7 until it supports it
-- `overrides` in `package.json` replaces three libraries with known flaws. Remove it once `npm audit --audit-level=high` passes without it
+- `overrides` in `package.json` replaces four libraries with known flaws (`css-select`, `css-what`, `domutils`, `ws`). Remove each one once `npm audit --audit-level=high` passes without it
 - Playwright is pinned to the version whose browser is in the cloud container
