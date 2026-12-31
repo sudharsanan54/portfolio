@@ -24,7 +24,7 @@ export const practitioner: FhirRecord = {
   resourceType: 'Practitioner',
   id: 'sudharsanan',
   text: readable(
-    `${person.name}, ${person.city}, ${person.state}`,
+    `${person.name}, ${person.city}, ${person.state}, ${person.work}`,
     ...study.map((s) => `${s.title}, ${s.org}, ${s.note}, ${years(s)}`),
     `Certificates: ${certificates.join(', ')}`,
   ),
@@ -53,7 +53,7 @@ export const roles: FhirRecord[] = jobs.map((job) => ({
 export const skillLists: FhirRecord[] = skills.map((list) => ({
   resourceType: 'List',
   id: list.id,
-  text: readable(`${list.title}: ${list.items.join(', ')}`),
+  text: readable(`${list.plain}: ${list.items.join(', ')}`),
   status: 'current',
   mode: 'snapshot',
   title: list.title,

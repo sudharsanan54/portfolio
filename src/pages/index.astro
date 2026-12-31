@@ -8,16 +8,14 @@ import { awardRecords, plans, practitioner, roles, sites, skillLists } from '../
 
 const words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const count = (list: unknown[]) => words[list.length] ?? String(list.length);
+const times = (list: unknown[]) => ['never', 'once', 'twice'][list.length] ?? `${count(list)} times`;
 const sentence = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 // A site gets a link to its project page once that page exists.
 const pages = Object.keys(import.meta.glob('./projects/*.astro')).map((path) => path.replace(/^.*\/|\.astro$/g, ''));
 const employers = [...new Set(jobs.map((job) => job.org))];
 ---
 
-<Page
-  title="Sudharsanan Padmanaban, Technical Leader"
-  description="Technical Leader in Chennai, building healthcare and life sciences software."
->
+<Page title={`${person.name}, ${jobs[0]?.title}`} description={`${jobs[0]?.title} in ${person.city}, ${person.work}.`}>
   <div class="leaflet">
     <header class="sans">
       <h1>
@@ -39,7 +37,7 @@ const employers = [...new Set(jobs.map((job) => job.org))];
         <h2 class="name">{person.name}</h2>
         <div class="opening low">
           <p class="lead">
-            {jobs[0]?.title} in {person.city}, building healthcare and life sciences software for more than seven years.
+            {jobs[0]?.title} in {person.city}, {person.work}.
           </p>
           <div class="actions sans">
             <a class="button" href="#start-sudharsanan">
@@ -135,7 +133,9 @@ const employers = [...new Set(jobs.map((job) => job.org))];
         records={[practitioner, ...awardRecords]}
         labels={['Certificates', ...awards.map((award) => award.title)]}
       >
-        <h2>Certified {count(certificates)} times, thanked twice</h2>
+        <h2>
+          Certified {times(certificates)}, thanked {times(awards)}
+        </h2>
         <div class="columns low">
           <div>
             <h3>Certificates</h3>

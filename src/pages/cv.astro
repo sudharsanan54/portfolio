@@ -3,11 +3,10 @@ import { span } from '../dates.ts';
 import Page from '../layouts/Page.astro';
 import { awards, certificates, jobs, live, person, skills, study } from '../record/career.ts';
 
-const items = (id: string) => skills.find((list) => list.id === id)?.items.join(', ');
 const plain = (url: string) => url.replace(/^https:\/\/(www\.)?/, '');
 ---
 
-<Page title={`CV of ${person.name}`} description="Technical Leader in healthcare and life sciences software, Chennai.">
+<Page title={`CV of ${person.name}`} description={`${jobs[0]?.title} in ${person.city}, ${person.work}.`}>
   <nav class="cv-bar sans" aria-label="CV">
     <a class="tap" href="/">
       Back to the leaflet
@@ -18,7 +17,9 @@ const plain = (url: string) => url.replace(/^https:\/\/(www\.)?/, '');
   </nav>
   <main class="cv">
     <h1>{person.name}</h1>
-    <p>{jobs[0]?.title} in healthcare and life sciences software. More than seven years of experience.</p>
+    <p>
+      {jobs[0]?.title}, {person.work}.
+    </p>
     <p>
       {person.city}, {person.state}, India
       <br />
@@ -41,14 +42,12 @@ const plain = (url: string) => url.replace(/^https:\/\/(www\.)?/, '');
 
     <h2>Skills</h2>
     <dl>
-      <div>
-        <dt>Software</dt>
-        <dd>{items('skills-build')}</dd>
-      </div>
-      <div>
-        <dt>Security testing</dt>
-        <dd>{items('skills-break')}</dd>
-      </div>
+      {skills.map((list) => (
+        <div>
+          <dt>{list.plain}</dt>
+          <dd>{list.items.join(', ')}</dd>
+        </div>
+      ))}
     </dl>
 
     <h2>Education</h2>

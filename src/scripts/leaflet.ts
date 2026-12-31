@@ -1,14 +1,14 @@
 // The address says what is showing: #work is a panel's reading side, and #work-programmer is one of its records.
-// Every control is a plain link, so this only has to draw the current address.
-const leaflet = document.querySelector<HTMLElement>('.leaflet');
+// Every control is a plain link, and the styles open the right panel and side. This adds what styles can't:
+// marking the current links, keeping the switch on the open panel, and scrolling to its top.
 const panels = [...document.querySelectorAll<HTMLElement>('.panel')];
 const read = document.querySelector<HTMLAnchorElement>('#read');
 const data = document.querySelector<HTMLAnchorElement>('#data');
 
-function draw() {
+function update() {
   const target = document.getElementById(location.hash.slice(1));
   const open = target?.closest<HTMLElement>('.panel') ?? panels[0];
-  if (!leaflet || !open || !read || !data) return;
+  if (!open || !read || !data) return;
 
   const records = [...open.querySelectorAll<HTMLElement>('.record')];
   const chosen = target?.closest<HTMLElement>('.record');
@@ -16,12 +16,9 @@ function draw() {
 
   // The turn runs outwards from the open panel, like a hand along the fold.
   panels.forEach((panel, i) => {
-    panel.classList.toggle('open', panel === open);
     panel.style.setProperty('--delay', `${Math.abs(i - panels.indexOf(open)) * 0.05}s`);
   });
-  records.forEach((r) => r.classList.toggle('chosen', r === record));
   open.querySelectorAll('.picks a').forEach((pick, i) => mark(pick, records[i] === record));
-  leaflet.classList.toggle('over', !!chosen);
 
   read.href = `#${open.id}`;
   data.href = `#${record?.id}`;
@@ -30,7 +27,7 @@ function draw() {
 
   open.querySelectorAll('.inside').forEach((side) => (side.scrollTop = 0));
   // The browser may jump to the record after this runs. Make it stop at the top of the panel, above the picks.
-  if (chosen) {
+  if (chosen?.offsetParent) {
     const above = chosen.getBoundingClientRect().top - open.getBoundingClientRect().top;
     chosen.style.scrollMarginTop = `${above}px`;
   }
@@ -42,5 +39,7 @@ function mark(link: Element, current: boolean) {
   else link.removeAttribute('aria-current');
 }
 
-addEventListener('hashchange', draw);
-draw();
+addEventListener('hashchange', update);
+// Once now to mark the links, and again when the browser has found its target and the record can be measured.
+addEventListener('load', update);
+update();

@@ -8,7 +8,10 @@ sha256=db028266d7aab261abd72b586aa24e9846600e67f5337439d04a1e2d312ba4ec
 jar=.cache/validator-$version.jar
 
 mkdir -p .cache
-[ -f "$jar" ] || curl -fsSL --retry 3 -o "$jar" "https://github.com/hapifhir/org.hl7.fhir.core/releases/download/$version/validator_cli.jar"
+if [ ! -f "$jar" ]; then
+  curl -fsSL --retry 3 -o "$jar.part" "https://github.com/hapifhir/org.hl7.fhir.core/releases/download/$version/validator_cli.jar"
+  mv "$jar.part" "$jar"
+fi
 echo "$sha256  $jar" | sha256sum -c --quiet
 
 # Without HL7's online code service (-tx n/a), only FHIR's own code lists are checked. We use no others.
