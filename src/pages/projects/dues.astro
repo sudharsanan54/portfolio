@@ -1,0 +1,83 @@
+---
+import Page from '../../layouts/Page.astro';
+import { live } from '../../record/career.ts';
+
+const url = live.find((site) => site.id === 'dues')?.url;
+---
+
+<Page
+  title="Dues, a project by Sudharsanan Padmanaban"
+  description="How Dues was built: the problem, the parts and the choices that mattered."
+>
+  <main class="sheet">
+    <div class="band">
+      <p class="sans">
+        <a class="tap" href="/#projects">
+          Back to projects
+        </a>
+      </p>
+      <h1 class="name">Dues</h1>
+      <p class="lead">Small businesses see who owes them and what to do next.</p>
+      <p>
+        <a class="button sans" href={url}>
+          Open Dues
+        </a>
+      </p>
+    </div>
+    <div class="story">
+      <section>
+        <h2>The problem</h2>
+        <p>
+          Small Indian businesses that sell on credit need to see unpaid invoices, chase them politely and know what
+          cash is coming.
+        </p>
+      </section>
+      <section>
+        <h2>How far it is</h2>
+        <p>
+          On 30 December 2026, accounts, teams, customers, invoices and spreadsheet import work, along with a screen
+          that shows who to call first. Payments come next.
+        </p>
+      </section>
+      <section>
+        <h2>How it fits together</h2>
+        <ol class="flow">
+          <li>
+            <strong>Browser</strong> Angular
+          </li>
+          <li>
+            <strong>Static site</strong> Render
+          </li>
+          <li>
+            <strong>API</strong> ASP.NET Core on .NET 10, in Docker
+          </li>
+          <li>
+            <strong>Database</strong> Neon Postgres
+          </li>
+        </ol>
+      </section>
+      <section>
+        <h2>Choices that mattered</h2>
+        <dl>
+          <dt>Exact money</dt>
+          <dd>Amounts are stored as exact decimals in rupees, never as rounded floating-point numbers.</dd>
+          <dt>Two barriers between businesses</dt>
+          <dd>
+            The API checks who may see what, and the database checks again. The API’s own database user cannot switch
+            that second check off.
+          </dd>
+          <dt>One app, not many services</dt>
+          <dd>
+            Payments and reminders can be saved together or not at all. The cost is that everything is released
+            together.
+          </dd>
+          <dt>A second step for owners and accountants</dt>
+          <dd>
+            They can move money or people, so a password alone is not enough. There is no support override, because a
+            helpful back door would also work for an attacker.
+          </dd>
+        </dl>
+      </section>
+    </div>
+  </main>
+</Page>

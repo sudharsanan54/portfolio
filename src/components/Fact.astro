@@ -1,4 +1,6 @@
 ---
+import { span } from '../dates.ts';
+
 interface Props {
   href: string;
   title: string;
@@ -8,21 +10,11 @@ interface Props {
   end?: string;
 }
 const { href, title, org, note, start, end } = Astro.props;
-
-const when = (date: string) => {
-  const [year = '', month] = date.split('-');
-  if (!month) return year;
-  return new Date(Date.UTC(+year, +month - 1)).toLocaleString('en', {
-    month: 'short',
-    year: 'numeric',
-    timeZone: 'UTC',
-  });
-};
 ---
 
 <li>
   <a class="fact" {href}>
-    <span class="when">{end ? `${when(start)} to ${when(end)}` : `Since ${when(start)}`}</span>
+    <span class="when">{span({ start, end })}</span>
     <span>
       <span class="title">{title}</span>
       <span class="where">

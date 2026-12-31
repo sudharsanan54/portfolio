@@ -2,7 +2,7 @@
 
 A career that reads as a page and, turned over, as valid FHIR R4 data.
 
-**Status:** the leaflet works on both sides. Project pages, the CV and the contact form come in later slices. Not launched.
+**Status:** the leaflet, the CV and the first project page work. The contact form and live signs come next. Not launched.
 
 - [Design](docs/design.md), approved 29 December 2026
 - [Decisions](docs/decisions)

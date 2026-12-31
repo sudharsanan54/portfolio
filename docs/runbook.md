@@ -11,7 +11,7 @@ Cloudflare builds this repository itself. Build command `npm run build`, deploy 
 
 ## Deploy
 
-Merge to `main` after the checks pass. Cloudflare builds and deploys it without waiting for the checks on `main`, so never merge a pull request that has a failing check. Then run `SITE_URL=https://portfolio.sudharsanan.workers.dev npm run e2e`.
+Merge to `main` after the checks pass. Cloudflare builds and deploys it without waiting for the checks on `main`, so never merge a pull request that has a failing check. For a minute or two after a deploy, some visitors still get the old page without its styles, and live tests can fail. Wait, then run `SITE_URL=https://portfolio.sudharsanan.workers.dev npm run e2e`.
 
 ## Roll back
 
